@@ -1,0 +1,25 @@
+# NanoRAW-ISP 默认传感器、ISP 与噪声建模配置
+sensor:
+  bit_depth: 14
+  black_level: 512
+  white_level: 16383
+  bayer_pattern: "RGGB"
+  # 泊松-高斯噪声模型方差: sigma^2(x) = shot_noise * x + read_noise
+  shot_noise_range: [0.0005, 0.012]
+  read_noise_range: [0.0001, 0.005]
+
+isp:
+  dpc_threshold: 0.15
+  demosaic_method: "malvar"   # 可选: malvar / numba / naive
+  awb_method: "gray_world"    # 可选: gray_world / white_patch
+  tone_mapping: "aces"        # 可选: aces / reinhard / smoothstep
+  exposure_gain: 1.0
+  tone_contrast: 1.0
+  gamma: 2.2
+  sharpen_amount: 0.4
+  sharpen_sigma: 1.0
+  # 标准 3x3 相机色彩校正矩阵 (行和为 1.0 保持中性灰平衡)
+  ccm:
+    - [1.62, -0.45, -0.17]
+    - [-0.22, 1.44, -0.22]
+    - [0.04, -0.38, 1.34]

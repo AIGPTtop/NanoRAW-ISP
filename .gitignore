@@ -1,0 +1,23 @@
+# Python 缓存与编译产物
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# 环境变量与本地密钥
+.env
+.env.*
+*.pem
+*.key
+
+# IDE 与系统文件
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# 数据集与临时训练日志（若放在项目内）
+datasets/
+logs/
+*.tmp
+*.bak
