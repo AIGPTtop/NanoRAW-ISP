@@ -21,3 +21,8 @@ datasets/
 logs/
 *.tmp
 *.bak
+
+# 忽略中间训练权重与未量化/临时 ONNX，仅保留最终部署级 INT8-QAT 混合精度模型
+checkpoints/
+exported_onnx/*.onnx
+!exported_onnx/nanoraw_v2_int8_qat_hybrid.onnx
